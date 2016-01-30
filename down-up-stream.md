@@ -10,36 +10,30 @@ categories: [js]
 
 'use strict'
 
-console.log('\n#mw downstream&upstream flow')
-
-function topic(next) {
-    console.log('-> topic')
+function func1(next) {
+    console.log('-> 1')
     next()
-    console.log('<- topic')
+    console.log('<- 1')
 }
 
-function module(next) {
-    console.log('-> module')
+function func2(next) {
+    console.log('-> 2')
     next()
-    console.log('<- module')
+    console.log('<- 2')
 }
 
-function task(next) {
-    console.log('-> task')
-    console.log('<- task')
-
+function func3(next) {
+    console.log('-> 3')
 }
 
 // primative way
 let second = function() {
-    module(task)
+    func2(func3)
 }
-console.log('\n#primative way')
-topic(second)
-console.log()
+console.log('\n# primative way')
+func1(second)
 
-
-// mw downstream&upstream flow
+// dynamic
 function compose(mws) {
     let i = mws.length-1
     let pre
@@ -56,7 +50,7 @@ function compose(mws) {
     }
 }
 
-console.log('#dynamic way')
-compose([topic, module, task])()
+console.log('\n# dynamic way')
+compose([func1, func2, func3])()
 
 ```

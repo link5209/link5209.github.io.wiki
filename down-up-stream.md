@@ -5,6 +5,7 @@ layout: post
 tags: [js]
 categories: [js]
 ---
+
 ``` javascript
 
 'use strict'
